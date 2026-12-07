@@ -2,8 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 
 const links = [
+  ["Our Story", "/"],
   ["Catalog", "/catalog"],
-  ["Our story", "/about"],
   ["Custom & bulk", "/custom-orders"],
   ["Contact", "/contact"],
 ];
@@ -22,6 +22,7 @@ export function Header() {
       </nav>
       <Link className="header-cta" href="/custom-orders">Request a quote <span aria-hidden="true">↗</span></Link>
       <nav className="mobile-nav" aria-label="Mobile navigation">
+        <Link href="/">Our Story</Link>
         <Link href="/catalog">Catalog</Link>
         <Link href="/custom-orders">Quote <span aria-hidden="true">↗</span></Link>
       </nav>
@@ -43,8 +44,8 @@ export function Footer() {
       <div className="footer-bottom">
         <span>Manufacturing our unique pieces since 2012</span>
         <div className="footer-links">
+          <Link href="/">Our Story</Link>
           <Link href="/catalog">Catalog</Link>
-          <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
         </div>
         <span>© {new Date().getFullYear()} XVC Leather Goods</span>
