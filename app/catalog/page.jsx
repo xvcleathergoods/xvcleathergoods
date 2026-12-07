@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import WalletGallery from "../wallet-gallery";
 
 export const metadata = { title: "Product catalog" };
 
@@ -16,11 +17,11 @@ const bulkGroup = {
 };
 
 const walletPhotos = [
-  { image: "/images/wallets/wallet-colors.jpg", alt: "Wallets in several colors", group: true },
-  { image: "/images/wallets/wallet-green.jpg", alt: "Green wallet with a matching clear pouch" },
-  { image: "/images/wallets/wallet-black.jpg", alt: "Black wallet with a matching clear pouch" },
-  { image: "/images/wallets/wallet-tan.jpg", alt: "Tan wallet with a matching clear pouch" },
-  { image: "/images/wallets/wallet-brown.jpg", alt: "Brown wallet with a matching clear pouch" },
+  { image: "/images/wallets/wallet-colors.jpg", alt: "Wallets in several colors", label: "Color collection", fit: "contain" },
+  { image: "/images/wallets/wallet-green.jpg", alt: "Green wallet with a matching clear pouch", label: "Green" },
+  { image: "/images/wallets/wallet-black.jpg", alt: "Black wallet with a matching clear pouch", label: "Black" },
+  { image: "/images/wallets/wallet-tan.jpg", alt: "Tan wallet with a matching clear pouch", label: "Tan" },
+  { image: "/images/wallets/wallet-brown.jpg", alt: "Brown wallet with a matching clear pouch", label: "Brown" },
 ];
 
 export default function CatalogPage() {
@@ -49,13 +50,7 @@ export default function CatalogPage() {
             <p className="eyebrow"><span className="eyebrow-line"></span> WALLETS</p>
             <h2 id="wallet-product-title">Wallet</h2>
           </div>
-          <div className="wallet-gallery">
-            {walletPhotos.map((photo) => (
-              <div className={`wallet-shot${photo.group ? " wallet-shot-group" : ""}`} key={photo.image}>
-                <Image src={photo.image} alt={photo.alt} fill sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" />
-              </div>
-            ))}
-          </div>
+          <WalletGallery photos={walletPhotos} />
         </section>
       </section>
       <section className="bulk-work-section shell" aria-labelledby="bulk-work-title">

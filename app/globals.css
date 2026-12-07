@@ -41,3 +41,23 @@
 .bulk-work-section .catalog-grid{grid-template-columns:1fr;gap:0;padding-bottom:20px}
 .bulk-work-section .catalog-card{max-width:500px}
 @media(max-width:760px){.catalog-products .catalog-grid{grid-template-columns:1fr 1fr;gap:18px 13px}.catalog-products .catalog-card:last-child{grid-column:auto}.catalog-products .wallet-product{padding-top:8px}}
+
+.wallet-gallery{display:block;min-width:0}
+.wallet-gallery-track{display:flex;gap:18px;overflow-x:auto;padding:2px 0 14px;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-inline:contain;touch-action:pan-x}
+.wallet-gallery-track::-webkit-scrollbar{display:none}
+.wallet-gallery-track:focus-visible{outline:2px solid #a66b37;outline-offset:4px}
+.wallet-slide{flex:0 0 min(72vw,420px);min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.wallet-slide-frame{position:relative;width:100%;overflow:hidden;aspect-ratio:3/4;background:var(--sand)}
+.wallet-slide-frame img{object-fit:cover;transition:transform .45s}
+.wallet-slide:hover .wallet-slide-frame img:not(.wallet-image-contain){transform:scale(1.025)}
+.wallet-slide-frame img.wallet-image-contain{object-fit:contain;padding:6px;background:#eee7de}
+.wallet-slide-count{position:absolute;left:14px;top:14px;z-index:1;padding:7px 9px;color:var(--ink);background:#fffdf2e8;font-size:8px;letter-spacing:.14em}
+.wallet-slide-caption{display:flex;justify-content:space-between;gap:12px;padding:13px 2px 15px;border-bottom:1px solid var(--rule);color:#51483f;font:15px Georgia,'Times New Roman',serif}
+.wallet-slide-caption span:last-child{color:var(--muted);font:9px Arial,Helvetica,sans-serif;letter-spacing:.12em}
+.wallet-gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:12px}
+.wallet-gallery-controls p{margin:0;color:var(--muted);font-size:10px;letter-spacing:.04em}
+.wallet-gallery-buttons{display:flex;gap:8px}
+.wallet-gallery-buttons button{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--rule);border-radius:50%;color:var(--ink);background:transparent;cursor:pointer;font-size:15px;transition:color .2s,background .2s,border-color .2s}
+.wallet-gallery-buttons button:hover{border-color:var(--cognac);color:white;background:var(--cognac)}
+@media(max-width:760px){.wallet-slide{flex-basis:84vw;max-width:400px}.wallet-gallery-track{gap:13px}.wallet-gallery-controls{padding-top:9px}}
+@media(prefers-reduced-motion:reduce){.wallet-gallery-track{scroll-behavior:auto}.wallet-slide-frame img{transition:none}}
