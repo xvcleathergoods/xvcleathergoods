@@ -1,18 +1,41 @@
 "use client";
 
+import { useState } from "react";
+
 export function QuoteForm() {
-  function sendQuote(event) {
+  const [status, setStatus] = useState("idle");
+
+  async function sendQuote(event) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const subject = encodeURIComponent("Bulk order enquiry — XVC Leather Goods");
-    const body = encodeURIComponent(
-      `Name: ${form.get("name")}\nOrganization: ${form.get("organization") || "Not provided"}\nEmail: ${form.get("email")}\nPhone: ${form.get("phone") || "Not provided"}\nProducts or design: ${form.get("project")}\nQuantity: ${form.get("quantity") || "Not provided"}\nAdditional details: ${form.get("details") || "Not provided"}`
+    if (status === "sending") return;
+
+    const formElement = event.currentTarget;
+    const formData = new FormData(formElement);
+    const payload = Object.fromEntries(
+      Array.from(formData.entries(), ([key, value]) => [key, String(value)])
     );
-    window.location.href = `mailto:xvcleathergoods@gmail.com?subject=${subject}&body=${body}`;
+
+    setStatus("sending");
+
+    try {
+      const response = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) throw new Error("Inquiry could not be sent.");
+
+      formElement.reset();
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
-    <form className="quote-form" onSubmit={sendQuote}>
+    <form className="quote-form" onSubmit={sendQuote} aria-busy={status === "sending"}>
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" hidden aria-hidden="true" />
       <div className="form-row">
         <label>Your name<input name="name" autoComplete="name" required /></label>
         <label>Organization<input name="organization" autoComplete="organization" /></label>
@@ -26,8 +49,18 @@ export function QuoteForm() {
         <label>Estimated quantity<input name="quantity" inputMode="numeric" /></label>
       </div>
       <label>Additional details<textarea name="details" rows="3" placeholder="Colors, sizes, or other details" /></label>
-      <button className="button button-light form-submit" type="submit">Prepare email enquiry <span aria-hidden="true">↗</span></button>
-      <p className="form-note">This form opens your email app; it does not send information until you choose to send the email.</p>
+      <button className="button button-light form-submit" type="submit" disabled={status === "sending"}>
+        {status === "sending" ? "Sending enquiry…" : "Send enquiry"} <span aria-hidden="true">↗</span>
+      </button>
+      <p className="form-note">Submitting this form sends your inquiry to the XVC inbox.</p>
+      {status === "success" && (
+        <p className="form-note" role="status">Thank you. Your enquiry has been submitted to XVC Leather Goods.</p>
+      )}
+      {status === "error" && (
+        <p className="form-note" role="alert">
+          We couldn’t send your enquiry. Please email <a href="mailto:xvcleathergoods@gmail.com">xvcleathergoods@gmail.com</a> directly.
+        </p>
+      )}
     </form>
   );
 }
