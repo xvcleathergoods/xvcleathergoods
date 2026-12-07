@@ -21,7 +21,7 @@ export default function CustomOrdersPage() {
       </section>
       <section className="quote-section" id="quote-form">
         <div className="shell quote-layout">
-          <div className="quote-intro"><p className="eyebrow light-eyebrow"><span className="eyebrow-line"></span> START A CONVERSATION</p><h2>Tell us what<br /><em>you have in mind.</em></h2><p>Share a few details about your project and your email app will open with a prepared message to XVC Leather Goods.</p></div>
+          <div className="quote-intro"><p className="eyebrow light-eyebrow"><span className="eyebrow-line"></span> START A CONVERSATION</p><h2>Tell us what<br /><em>you have in mind.</em></h2><p>Share a few details about your project and we’ll send your enquiry to the XVC team.</p></div>
           <QuoteForm />
         </div>
       </section>
