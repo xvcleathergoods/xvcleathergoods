@@ -9,6 +9,14 @@ const groups = [
   { name: "Bulk order work", note: "Custom services for businesses and organizations.", image: "/images/bulk-leather-pouches.jpg", alt: "A group of brown leather pieces shown in XVC's bulk order reference" },
 ];
 
+const walletPhotos = [
+  { image: "/images/wallets/wallet-colors.jpg", alt: "Wallets in several colors" , group: true },
+  { image: "/images/wallets/wallet-green.jpg", alt: "Green wallet with a matching clear pouch" },
+  { image: "/images/wallets/wallet-black.jpg", alt: "Black wallet with a matching clear pouch" },
+  { image: "/images/wallets/wallet-tan.jpg", alt: "Tan wallet with a matching clear pouch" },
+  { image: "/images/wallets/wallet-brown.jpg", alt: "Brown wallet with a matching clear pouch" },
+];
+
 export default function CatalogPage() {
   return (
     <>
@@ -24,6 +32,19 @@ export default function CatalogPage() {
             <div className="catalog-card-copy"><div><h2>{group.name}</h2><p>{group.note}</p></div><Link href="/custom-orders" aria-label={`Ask about ${group.name}`} className="round-link">↗</Link></div>
           </article>
         ))}
+      </section>
+      <section className="wallet-product shell" aria-labelledby="wallet-product-title">
+        <div className="wallet-product-heading">
+          <p className="eyebrow"><span className="eyebrow-line"></span> WALLETS</p>
+          <h2 id="wallet-product-title">Wallet</h2>
+        </div>
+        <div className="wallet-gallery">
+          {walletPhotos.map((photo) => (
+            <div className={`wallet-shot${photo.group ? " wallet-shot-group" : ""}`} key={photo.image}>
+              <Image src={photo.image} alt={photo.alt} fill sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" />
+            </div>
+          ))}
+        </div>
       </section>
       <section className="catalog-note shell"><p>Looking for a specific piece or a bulk order?</p><Link className="text-link" href="/custom-orders">Request a quote <span aria-hidden="true">↗</span></Link></section>
     </>
