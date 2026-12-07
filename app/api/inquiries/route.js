@@ -1,5 +1,6 @@
-const RESEND_API_URL = "https://api.resend.com/emails";
-const DEFAULT_RECIPIENT = "xvcleathergoods@gmail.com";
+import nodemailer from "nodemailer";
+
+const DEFAULT_GMAIL = "xvcleathergoods@gmail.com";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const runtime = "nodejs";
@@ -49,12 +50,12 @@ export async function POST(request) {
     );
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.XVC_INQUIRY_FROM;
-  const to = process.env.XVC_INQUIRY_TO || DEFAULT_RECIPIENT;
+  const gmailUser = process.env.GMAIL_USER || DEFAULT_GMAIL;
+  const gmailAppPassword = process.env.GMAIL_APP_PASSWORD;
+  const recipient = process.env.XVC_INQUIRY_TO || DEFAULT_GMAIL;
 
-  if (!apiKey || !from) {
-    console.error("Inquiry email delivery is not configured.");
+  if (!gmailAppPassword) {
+    console.error("Gmail inquiry delivery is not configured.");
     return Response.json({ error: "Email delivery is not configured." }, { status: 503 });
   }
 
@@ -71,29 +72,31 @@ export async function POST(request) {
   ].join("\n");
 
   try {
-    const emailResponse = await fetch(RESEND_API_URL, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
+    const transporter = nodemailer.createTransport({
+      host: "smtp.gmail.com",
+      port: 465,
+      secure: true,
+      auth: {
+        user: gmailUser,
+        pass: gmailAppPassword,
       },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        reply_to: inquiry.email,
-        subject: "New website enquiry for XVC Leather Goods",
-        text,
-      }),
+      connectionTimeout: 15000,
+      greetingTimeout: 15000,
+      socketTimeout: 20000,
     });
 
-    if (!emailResponse.ok) {
-      console.error(`Resend rejected an inquiry email with status ${emailResponse.status}.`);
-      return Response.json({ error: "Email delivery failed." }, { status: 502 });
-    }
+    await transporter.sendMail({
+      from: `XVC Leather Goods <${gmailUser}>`,
+      to: recipient,
+      replyTo: inquiry.email,
+      subject: "New website enquiry for XVC Leather Goods",
+      text,
+    });
 
     return Response.json({ ok: true });
-  } catch {
-    console.error("Could not reach the email delivery provider.");
+  } catch (error) {
+    const code = typeof error?.code === "string" ? error.code : "unknown";
+    console.error(`Gmail could not send an inquiry email (${code}).`);
     return Response.json({ error: "Email delivery failed." }, { status: 502 });
   }
 }
