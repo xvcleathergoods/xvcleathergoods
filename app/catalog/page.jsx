@@ -5,11 +5,10 @@ import WalletGallery from "../wallet-gallery";
 export const metadata = { title: "Product catalog" };
 
 const categories = [
-  { name: "Wallets", id: "wallets", items: ["Snap Envelope Pouch", "Zippered Pouch", "Magnetic Snap Flap Pouch", "Clutch Wallet", "Long Wallet", "Bifold Wallet", "Coin Purse"] },
-  { name: "Bags", id: "bags", items: ["Wristlet Pouch", "Shoulder Bag / Handbag", "Dopp Kit / Boxy Toiletry Pouch"] },
-  { name: "Belts", id: "belts", items: [] },
-  { name: "Card Holders", id: "card-holders", items: ["Cardholder"] },
-  { name: "Accessories", id: "accessories", items: ["Luggage Tag / ID Holder", "Padfolio / Document Folder", "Snap Folio / Organizer", "Snap Folio / Notebook Cover", "ID Holder", "Key Case / Key Organizer", "Keychain / Key Fob", "Leather Coaster", "Valet Tray", "Leather Portfolio / Document Organizer"] },
+  { name: "Bags", id: "bags", items: ["Messenger Bag", "Shoulder Bag", "Toiletry Pouch", "Tote Bags", "3-way Moon Bag", "Sling Bag", "Laptop Bag", "Backpack", "Clear PVC Shoulder Tote"] },
+  { name: "Wallets", id: "wallets", items: ["Snap Envelope Pouch", "Zippered Pouch", "Magnetic Snap Flap Pouch", "Clutch Wallet", "Long Wallet", "Bifold Wallet", "Coin Purse", "Clear PVC Wallet"] },
+  { name: "Accessories", id: "accessories", items: ["Luggage Tag", "Passport Holder", "Leather Desk Pad", "Notebook Cover", "ID Holder", "Key Case", "Keychain", "Leather Coaster", "Collapsible Valet Tray"] },
+  { name: "Belts / Card Holders", id: "belts-card-holders", items: [] },
 ];
 
 const bulkGroup = { name: "Bulk order work", note: "Custom services for businesses and organizations.", image: "/images/bulk-leather-pouches.jpg", alt: "Leather pieces from XVC bulk order work" };
@@ -40,7 +39,7 @@ export default function CatalogPage() {
               <header className="catalog-category-heading">
                 <h3 id={"catalog-category-" + category.id}>{category.name}</h3>
               </header>
-              {category.items.length ? <ul className="catalog-item-list">{category.items.map((item) => <li key={item}>{item}</li>)}</ul> : <p className="catalog-empty">No belt styles listed yet.</p>}
+              {category.items.length > 0 && <ul className="catalog-item-list">{category.items.map((item) => <li key={item}>{item}</li>)}</ul>}
               {category.id === "wallets" && <div className="catalog-wallet-gallery"><p className="eyebrow"><span className="eyebrow-line"></span> WALLET COLORS</p><WalletGallery photos={walletPhotos} /></div>}
             </section>
           ))}
