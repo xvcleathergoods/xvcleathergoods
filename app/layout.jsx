@@ -2,6 +2,7 @@ import "./globals.css";
 import { Footer, Header } from "./site-shell";
 
 export const metadata = {
+  icons: { icon: "/images/xvc-logo.png" },
   title: {
     default: "XVC Leather Goods | Handcrafted leather goods",
     template: "%s | XVC Leather Goods",
