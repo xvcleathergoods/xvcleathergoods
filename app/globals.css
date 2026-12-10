@@ -61,3 +61,19 @@
 .wallet-gallery-buttons button:hover{border-color:var(--cognac);color:white;background:var(--cognac)}
 @media(max-width:760px){.wallet-slide{flex-basis:84vw;max-width:400px}.wallet-gallery-track{gap:13px}.wallet-gallery-controls{padding-top:9px}}
 @media(prefers-reduced-motion:reduce){.wallet-gallery-track{scroll-behavior:auto}.wallet-slide-frame img{transition:none}}
+
+.catalog-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px;padding:0 0 28px}
+.catalog-category{min-width:0;padding:19px 0 22px;border-top:1px solid var(--rule)}
+.catalog-category-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:15px}
+.catalog-category-heading h3{margin:0;font:clamp(24px,3vw,32px)/1.1 Georgia,'Times New Roman',serif;letter-spacing:-.03em}
+.catalog-category-heading>span{flex:0 0 auto;color:var(--cognac);font-size:10px;letter-spacing:.08em}
+.catalog-item-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin:0;padding:0;list-style:none}
+.catalog-item-list li{padding:11px 0;border-bottom:1px solid var(--rule);color:#51483f;font:14px/1.45 Georgia,'Times New Roman',serif}
+.catalog-empty{margin:0;padding:11px 0;color:var(--muted);font-size:12px}
+.catalog-category-wallets{grid-column:1/-1}
+.catalog-category-wallets .catalog-item-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+.catalog-wallet-gallery{margin-top:26px;padding-top:17px;border-top:1px solid var(--rule)}
+.catalog-wallet-gallery>.eyebrow{margin-bottom:13px}
+.catalog-wallet-gallery .wallet-product{padding:0}
+@media(max-width:760px){.catalog-category-grid{gap:20px 14px;padding-bottom:18px}.catalog-category{padding:16px 0 18px}.catalog-category-heading{align-items:flex-start}.catalog-category-heading h3{font-size:24px}.catalog-category-heading>span{font-size:9px}.catalog-item-list{grid-template-columns:1fr}.catalog-item-list li{font-size:13px}.catalog-category-wallets .catalog-item-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}.catalog-wallet-gallery{margin-top:20px;padding-top:15px}}
+@media(max-width:520px){.catalog-category-grid{grid-template-columns:1fr}.catalog-category-wallets{grid-column:auto}}

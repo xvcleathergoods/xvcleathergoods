@@ -4,17 +4,15 @@ import WalletGallery from "../wallet-gallery";
 
 export const metadata = { title: "Product catalog" };
 
-const groups = [
-  { name: "Bags", note: "Original handmade designs.", image: "/images/featured-bag.jpg", alt: "Red leather shoulder bag from XVC's product photography" },
-  { name: "Leather goods", note: "Made with genuine, high-quality leather.", image: "/images/green-leather-piece.jpg", alt: "Green leather piece from XVC's product photography" },
+const categories = [
+  { name: "Wallets", id: "wallets", items: ["Snap Envelope Pouch", "Zippered Pouch", "Magnetic Snap Flap Pouch", "Clutch Wallet", "Long Wallet", "Bifold Wallet", "Coin Purse"] },
+  { name: "Bags", id: "bags", items: ["Wristlet Pouch", "Shoulder Bag / Handbag", "Dopp Kit / Boxy Toiletry Pouch"] },
+  { name: "Belts", id: "belts", items: [] },
+  { name: "Card Holders", id: "card-holders", items: ["Cardholder"] },
+  { name: "Accessories", id: "accessories", items: ["Luggage Tag / ID Holder", "Padfolio / Document Folder", "Snap Folio / Organizer", "Snap Folio / Notebook Cover", "ID Holder", "Key Case / Key Organizer", "Keychain / Key Fob", "Leather Coaster", "Valet Tray", "Leather Portfolio / Document Organizer"] },
 ];
 
-const bulkGroup = {
-  name: "Bulk order work",
-  note: "Custom services for businesses and organizations.",
-  image: "/images/bulk-leather-pouches.jpg",
-  alt: "A group of brown leather pieces shown in XVC's bulk order reference",
-};
+const bulkGroup = { name: "Bulk order work", note: "Custom services for businesses and organizations.", image: "/images/bulk-leather-pouches.jpg", alt: "Leather pieces from XVC bulk order work" };
 
 const walletPhotos = [
   { image: "/images/wallets/wallet-colors.jpg", alt: "Wallets in several colors", label: "Color collection", fit: "contain" },
@@ -30,35 +28,32 @@ export default function CatalogPage() {
       <section className="page-intro shell">
         <p className="eyebrow"><span className="eyebrow-line"></span> THE XVC COLLECTION</p>
         <h1>Leather goods, <em>made by hand.</em></h1>
-        <p>Explore bags, wallets, belts, card holders, and accessories. Each design is original and handmade with genuine, high-quality leather.</p>
+        <p>Explore our handmade leather goods by category. Each design is original and made with genuine, high-quality leather.</p>
       </section>
       <section className="catalog-products shell" aria-labelledby="catalog-products-title">
         <header className="catalog-products-heading">
           <p className="eyebrow"><span className="eyebrow-line"></span> THE COLLECTION</p>
           <h2 id="catalog-products-title">Leather Goods</h2>
         </header>
-        <div className="catalog-grid">
-          {groups.map((group, index) => (
-            <article className="catalog-card" key={group.name}>
-              <div className="catalog-photo"><Image src={group.image} alt={group.alt} fill sizes="(max-width: 760px) 100vw, 50vw" /><span>0{index + 1}</span></div>
-              <div className="catalog-card-copy"><div><h2>{group.name}</h2><p>{group.note}</p></div><Link href="/custom-orders" aria-label={`Ask about ${group.name}`} className="round-link">↗</Link></div>
-            </article>
+        <div className="catalog-category-grid">
+          {categories.map((category) => (
+            <section className={"catalog-category catalog-category-" + category.id} key={category.id} aria-labelledby={"catalog-category-" + category.id}>
+              <header className="catalog-category-heading">
+                <h3 id={"catalog-category-" + category.id}>{category.name}</h3>
+                <span>{category.items.length} {category.items.length === 1 ? "item" : "items"}</span>
+              </header>
+              {category.items.length ? <ul className="catalog-item-list">{category.items.map((item) => <li key={item}>{item}</li>)}</ul> : <p className="catalog-empty">No belt styles listed yet.</p>}
+              {category.id === "wallets" && <div className="catalog-wallet-gallery"><p className="eyebrow"><span className="eyebrow-line"></span> WALLET COLORS</p><WalletGallery photos={walletPhotos} /></div>}
+            </section>
           ))}
         </div>
-        <section className="wallet-product" aria-labelledby="wallet-product-title">
-          <div className="wallet-product-heading">
-            <p className="eyebrow"><span className="eyebrow-line"></span> WALLETS</p>
-            <h2 id="wallet-product-title">Wallet</h2>
-          </div>
-          <WalletGallery photos={walletPhotos} />
-        </section>
       </section>
       <section className="bulk-work-section shell" aria-labelledby="bulk-work-title">
         <p className="eyebrow"><span className="eyebrow-line"></span> FOR BUSINESSES &amp; ORGANIZATIONS</p>
         <div className="catalog-grid">
           <article className="catalog-card">
-            <div className="catalog-photo"><Image src={bulkGroup.image} alt={bulkGroup.alt} fill sizes="(max-width: 760px) 100vw, 33vw" /><span>03</span></div>
-            <div className="catalog-card-copy"><div><h2 id="bulk-work-title">{bulkGroup.name}</h2><p>{bulkGroup.note}</p></div><Link href="/custom-orders" aria-label={`Ask about ${bulkGroup.name}`} className="round-link">↗</Link></div>
+            <div className="catalog-photo"><Image src={bulkGroup.image} alt={bulkGroup.alt} fill sizes="(max-width: 760px) 100vw, 33vw" /><span>01</span></div>
+            <div className="catalog-card-copy"><div><h2 id="bulk-work-title">{bulkGroup.name}</h2><p>{bulkGroup.note}</p></div><Link href="/custom-orders" aria-label={"Ask about " + bulkGroup.name} className="round-link">↗</Link></div>
           </article>
         </div>
       </section>
