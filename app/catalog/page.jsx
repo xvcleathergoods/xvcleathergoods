@@ -30,17 +30,15 @@ export default function CatalogPage() {
         <h1>Leather goods, <em>made by hand.</em></h1>
         <p>Explore our handmade leather goods by category. Each design is original and made with genuine, high-quality leather.</p>
       </section>
-      <section className="catalog-products shell" aria-labelledby="catalog-products-title">
+      <section className="catalog-products shell" aria-label="The Collection">
         <header className="catalog-products-heading">
           <p className="eyebrow"><span className="eyebrow-line"></span> THE COLLECTION</p>
-          <h2 id="catalog-products-title">Leather Goods</h2>
         </header>
         <div className="catalog-category-grid">
           {categories.map((category) => (
             <section className={"catalog-category catalog-category-" + category.id} key={category.id} aria-labelledby={"catalog-category-" + category.id}>
               <header className="catalog-category-heading">
                 <h3 id={"catalog-category-" + category.id}>{category.name}</h3>
-                <span>{category.items.length} {category.items.length === 1 ? "item" : "items"}</span>
               </header>
               {category.items.length ? <ul className="catalog-item-list">{category.items.map((item) => <li key={item}>{item}</li>)}</ul> : <p className="catalog-empty">No belt styles listed yet.</p>}
               {category.id === "wallets" && <div className="catalog-wallet-gallery"><p className="eyebrow"><span className="eyebrow-line"></span> WALLET COLORS</p><WalletGallery photos={walletPhotos} /></div>}
